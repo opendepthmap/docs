@@ -6,8 +6,11 @@ Browsing maps and downloading open datasets never requires an account.
 
 ### Exploring Without an Account: Ephemeral Demo Mode
 - On `/signin` or any signed-out gate card (`/upload`, `/routes`, `/vault`, `/waypoints`, `/settings`), click **Try Demo Mode** (or **Explore with Demo Mode**) to start an ephemeral in-browser session.
-- Demo Mode is seeded with real public-domain NOAA NCEI / IHO DCDB Crowdsourced Bathymetry tracks (`Chesapeake Bay / Magothy River` and `Stephens Passage / Holkham Bay, AK`), planned routes, waypoints, and a sample exclusion polygon.
-- A persistent **Demo Mode** banner stays visible across pages. Uploads, route edits, waypoints, redaction zones, and publish toggles are simulated locally in memory and are **never sent to or saved on OpenDepthMap servers**; signing out, refreshing after exiting, or clicking **Exit Demo** resets everything cleanly.
+- Demo Mode is seeded with real public-domain tracks from the [NOAA NCEI / IHO DCDB Crowdsourced Bathymetry (CSB)](https://www.ncei.noaa.gov/products/crowdsourced-bathymetry) archive on [AWS Open Data Registry (`noaa-dcdb-bathymetry-pds`)](https://registry.opendata.aws/noaa-dcdb-bathymetry/) alongside wreck sites documented by the [Florida Keys National Marine Sanctuary Shipwreck Trail](https://floridakeys.noaa.gov/shipwrecktrail/welcome.html):
+  - **Key Largo:** *International SeaKeepers Society* (`Diversion`) and *AquaMap* (`Aventura`) passes near *USS Spiegel Grove*, *SS Benwood*, *Molasses Reef*, and *USCGC Duane*.
+  - **Key West:** *International SeaKeepers Society* (`MV Duchess`) pass along the reef edge near *USNS General Hoyt S. Vandenberg*.
+- Click **Data Sources** in the persistent **Demo Mode** banner at any time to inspect provider/vessel attribution, see suggested workflows for each track, or download the raw NOAA CSV files directly to test uploading an IHO B-12 CSB log on `/upload`.
+- Uploads, route edits, waypoints, redaction zones, and publish toggles stay strictly in browser tab memory and are **never sent to or saved on OpenDepthMap servers**; signing out, refreshing after exiting, or clicking **Exit Demo** resets everything cleanly.
 
 ---
 

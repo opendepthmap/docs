@@ -42,3 +42,13 @@ Publishing engineering architecture notes and CI test-gate details openly gives 
   - **Personal API keys** (`odm_usr_*`) support user-chosen read/export scopes.
   - **Device API keys** (`odm_dev_*`) are strictly write-only for automated field loggers and cannot read tracks, routes, or private exclusion boxes from your vault.
 - **Recent Re-Authentication for Account Deletion:** Destructive account deletion requires confirming your display name and passing a recent OAuth re-authentication check (`<= 10 minutes`), then deletes stored archives and invalidates public tile regions.
+
+---
+
+## Third-Party Software & Data Attributions
+
+The live web portal maintains an `/about#attributions` summary and serves full machine-generated license notices at `/third-party-notices.txt`:
+
+- **Bundled Frontend & Fonts (Permissive OSS & OFL):** `MapLibre GL JS` (`BSD-3-Clause`), `PMTiles` (`BSD-3-Clause`), `React` & `React Router` (`MIT`), `TanStack Query` (`MIT`), `Terra Draw` (`MIT`), `uPlot` (`MIT`), `Lucide Icons` (`ISC`), and bundled `Inter` + `JetBrains Mono` fonts (`SIL OFL-1.1`). Zero copyleft dependencies are bundled into client assets.
+- **Backend & Spatial Tooling:** `.NET 10` / `ASP.NET Core` / `EF Core` (`MIT`), `PostgreSQL` & `Npgsql` (`PostgreSQL License`), `PostGIS` (`GPL-2.0+` server-side database extension), `NetTopologySuite` (`BSD-3-Clause`), `DuckDB` & `DuckDB Spatial` (`MIT`), `H3` (`MIT` / `Apache-2.0`), and `Tippecanoe` (`BSD-2-Clause`).
+- **Public Geospatial Data & Basemap Providers:** OpenStreetMap contributors (`ODbL 1.0`) & OpenFreeMap vector tiles, GEBCO Compilation Group & NOAA NCEI `GEBCO_2024` shaded relief basemap, EMODnet Bathymetry Consortium (`CC-BY 4.0`), NOAA (`BlueTopo`, `NCEI BAG`, `NCEI / IHO DCDB Crowdsourced Bathymetry` via AWS Open Data Registry including *International SeaKeepers Society* and *AquaMap* demo tracks, `CO-OPS`, `NDBC`, `NCDS`, `Florida Keys National Marine Sanctuary`), USGS National Map Imagery (`Public Domain`), and NH GRANIT / NHDES (`Public`).
