@@ -1,6 +1,6 @@
 # OpenDepthMap User Guide (`v0.1.0-alpha`)
 
-This guide walks through every workflow in the OpenDepthMap web portal. All navigation links (`Explore`, `Upload`, `Plan Route`, `My Vault`, `Waypoints`, `Datasets`, `Help`, `About`) are visible in the top bar; signing in is only required for features that save or modify personal data.
+This guide walks through every workflow in the OpenDepthMap web portal. Primary navigation (`Explore`, `Open Data`, `Workspace` for `Plan Route` / `Waypoints` / `My Vault`, `+ Upload`, and `?` for `Help` / `About` / `Privacy` / `Security` / `Terms & Liability`) stays visible in the top bar; signing in is only required for features that save or modify personal data.
 
 Browsing maps and downloading open datasets never requires an account.
 
@@ -16,26 +16,25 @@ Browsing maps and downloading open datasets never requires an account.
 
 ## 1. Exploring the Map (`/explore`)
 
-The interactive map opens with the **Layers** drawer expanded on the left and a full-width top bar across desktop and mobile.
+The interactive map opens with the **Layers** drawer on the right side of the screen (across `/explore`, `/routes`, `/vault`, and `/waypoints`), a **Low-Tide Depth | Raw Depth** toggle at top-right, live cursor coordinates and active **Sources (N)** readout at bottom-left, and a left-hand **Search / Inspect / Measure** rail.
 
 ### Basemaps & Layer Sources
-- **Basemaps:** `Satellite` (USGS National Map Imagery, default first option), `Dark Ocean` (GEBCO shaded relief + land vectors), and `Daylight` (high-contrast deck mode).
-- **Source Badges:** Every overlay displays a color-coded source badge so you know where data originates:
-  - `External`: Streamed directly from third-party hydrographic agencies (NOAA BlueTopo, NOAA NCEI BAG Hillshade, NOAA NCDS Charts, EMODnet Bathymetry, NOAA CO-OPS/NDBC live stations, NH GRANIT Inland Lakes).
+- **Basemaps:** `Satellite` (USGS National Map Imagery, default first option), `Dark Ocean` (GEBCO shaded relief + land vectors), and `Daylight` (high-contrast deck mode), plus an expandable **Customize Base Sources** toggle to mix individual layers.
+- **Seafloor & Bottom Type (Opt-In):** Expand **3. Seafloor & Bottom Type** in the Layers drawer to inspect NOAA ENC bottom-type codes (`R`, `S`, `M`, `Sh` translated into plain English), NOAA NCEI multibeam acoustic backscatter, USGS / NOAA `usSEABED` sediment grab samples, and Northeast Ocean Data Portal seafloor habitat layers.
+- **Source Badges:** Every overlay displays a color-coded source badge or symbology swatch so you know where data originates:
+  - `External`: Streamed directly from third-party hydrographic agencies (NOAA BlueTopo, NOAA NCEI BAG Hillshade & Backscatter, NOAA/IHO DCDB Crowd Tracks, NOAA ENC `SBDARE`, USGS `usSEABED`, NOAA NCDS Charts, EMODnet Bathymetry, Northeast Ocean Data Portal, NOAA CO-OPS/NDBC live stations, NH GRANIT Inland Lakes).
   - `Community`: Anonymized depth surveys and waypoints contributed under `CC0-1.0` and hosted by OpenDepthMap.
   - `Open data`: Public OpenStreetMap/NOAA reference layers (seamarks, boat ramps, wrecks, MPAs, shipping fairways) packaged by OpenDepthMap.
   - `Private`: Tracks visible only to your signed-in account.
 
 ### Depth Modes, Units & Tools
-- **Low-Tide Depth (MLLW) vs. Raw Depth:** Switch between tide-adjusted low-water chart depths (`MLLW` / `LOCAL_LAKE`) and unadjusted raw transducer measurements. Clicking any sounding opens the Sounding Inspector with plain-English uncertainty readouts and an expandable **Technical & Scientific Details** panel (`QARTOD` flag, `TVU/THU`, IHO order, tide station ID, H3 cell).
-- **`ft` / `m` Toggle:** Instantly converts all depths, depth legends, chart axes, distances, and form inputs between imperial and metric units.
-- **Measure Tool:** Click the ruler tab or map button to click sequential waypoints on the chart, inspect geodesic leg distances and true bearings, see placed markers directly on the map, and **Undo** or **Reset** points from the floating toolbar.
+- **Low-Tide Depth (MLLW) vs. Raw Depth:** Switch between tide-adjusted low-water chart depths (`MLLW` / `LOCAL_LAKE`) and unadjusted raw transducer measurements. Clicking any sounding or bottom-type point opens the Inspector with plain-English readouts and an expandable **Technical & Scientific Details** panel (`QARTOD` flag, `TVU/THU`, IHO order, tide station ID, H3 cell, or S-57 `NATSUR` code), plus an opt-in **View Depth Profile Chart** button.
+- **`ft` / `m` Toggle:** Instantly converts all depths, depth legends, scale bars, chart axes, distances, and form inputs between imperial and metric units.
+- **Measure Tool:** Click **Measure** or the ruler icon on the map to place waypoints on the chart, inspect geodesic leg distances and true bearings from the floating bottom HUD, **Undo** or **Clear** points, or click **Turn into Route** to jump directly into the Route Planner with those legs.
 
 ### Layer Discovery: In-View Counts, Zoom to Data & Attribute Table
-- **In-View Counts & Hints:** Active queryable layers show live feature counts (`N in view`). If you are zoomed into an area with no data for that layer (for example, outside New Hampshire at zoom < 9 for `NH GRANIT`, or in an unmapped harbor for `Community Surveys`), an inline callout lets you click **Zoom to data** (or **Zoom to NH lakes** / **Zoom to US coast**) to jump directly to available features or regional coverage.
-- **Per-Layer Attribute Table:** Click the table icon next to supported layers (`Depth Contours`, `Community Soundings`, `Community Dive Sites & Waypoints`, `Live NOAA Tide & Buoy Stations`, `NH Inland Lake Bathymetry`) to open a bottom table drawer.
-  - Toggle between **In view** and **All available** to browse features across the entire catalog even when zoomed elsewhere.
-  - Click **Zoom** on any row to fly the map directly to that feature, or **Inspect** to open its sounding/track profile drawer or details.
+- **In-View Counts & Hints:** Active queryable layers show live feature counts (`N in view`). If you are zoomed into an area with no data for that layer (for example, outside New Hampshire at zoom < 9 for `NH GRANIT`, or in an unmapped harbor for `Community Surveys`), an inline callout lets you click **Zoom to data** (or **Zoom to NH lakes** / **Zoom to US coast** / **Preview Florida Keys Demo Tracks**) to jump directly to available features.
+- **Per-Layer Attribute Table:** Click the table icon next to supported layers (`Depth Contours`, `Community Soundings`, `Community Dive Sites & Waypoints`, `Live NOAA Tide & Buoy Stations`, `NH Inland Lake Bathymetry`, `Bottom Type Codes`, `Seafloor Grab Samples`) to open a bottom table drawer with text filtering and sortable columns.
 
 ---
 
@@ -74,6 +73,12 @@ To prevent accidental junk, corrupted logs, or invalid uploads from entering you
 
 ## 4. Route Planner, Waypoints & Open Datasets
 
-- **Route & Transect Planner (`/routes`):** Sign in to draw multi-leg routes on the map for Scuba Dive, Kayak, Boat Trip, or Survey Transect presets. View true & magnetic compass bearings (with declination), leg distances, travel time estimates, cross-track comparison against recorded tracks, and generate offline **PMTiles** chart packs (up to `10,000 km^2`).
+- **Route & Transect Planner (`/routes`):** Sign in to draw multi-leg routes on the map for Scuba Dive, Kayak, Boat Trip, or Survey Transect presets. View true & magnetic compass bearings (with declination), leg distances, travel time estimates, cross-track comparison against recorded tracks, and generate offline **PMTiles** chart packs (up to `10,000 km^2`). Choosing **Scuba Dive** displays a prominent safety reminder never to rely on OpenDepthMap for underwater navigation or dive safety.
 - **Dive Sites & Waypoints (`/waypoints`):** Sign in to drop GPS pins for reefs, wrecks, boat ramps, and hazards with depth/temperature notes, keeping them private or sharing under `CC0-1.0`.
-- **Open Datasets (`/datasets`):** Publicly accessible without login. Export GeoParquet 1.1 or IHO B-12 CSB archives by bounding box, or connect QGIS, DuckDB, and GDAL directly to `/ogc/collections/{public-tracks|public-soundings|public-waypoints}/items`.
+- **Open Data (`/datasets`):** Publicly accessible without login. Export GeoParquet 1.1 or IHO B-12 CSB archives by bounding box (or sync from your current map view), or connect QGIS, DuckDB, and GDAL directly to `/ogc/collections/{public-tracks|public-soundings|public-waypoints}/items`.
+
+---
+
+## Safety Notice, Dynamic Conditions & Release of Liability
+
+**Use strictly at your own risk.** OpenDepthMap is supplemental reference only and is **NOT certified for primary marine navigation or scuba dive safety**. Real-world depths, shoals, bottom composition, obstructions, tides, and currents may be **very different** from what is displayed due to changes since data was captured, sensor or processing errors, or service outages. Always rely on official NOAA/IHO charts, certified dive training, live conditions, and standard primary marine/scuba equipment. See the full **[Terms of Use, Safety Disclaimer & Release of Liability](../TERMS.md)** (available in the portal at `/terms`).

@@ -12,6 +12,7 @@ While the hosted web portal codebase remains private, this repository publishes 
 - **[Engineering & Tech Stack Overview](engineering/README.md):** How the platform works under the hood, vertical datum and tide-reduction guarantees, privacy isolation, and security key separation.
 - **[CI/CD & Automated Test Gates](engineering/ci-and-test-gates.md):** Exact automated compiler, architecture, scientific, database, browser, and security checks run on every change, plus what is not yet field-tested.
 - **[Changelog](CHANGELOG.md):** Release notes starting with `0.1.0-alpha`.
+- **[Terms of Use, Safety Disclaimer & Release of Liability](TERMS.md):** Use-at-your-own-risk terms, dynamic-conditions warning, scuba safety notice, and release of liability.
 
 ## Related Open Repositories
 
@@ -20,6 +21,8 @@ While the hosted web portal codebase remains private, this repository publishes 
 - **[GitHub Discussions](https://github.com/orgs/opendepthmap/discussions):** Community questions, build logs, and mapping ideas.
 - **[Security Policy](https://github.com/opendepthmap/.github/blob/main/SECURITY.md):** Private vulnerability reporting instructions.
 
-## Non-Navigational Disclaimer
+## Non-Navigational Safety Disclaimer & Terms of Use
 
-Supplemental bathymetric reference only. Not certified for primary marine navigation; always consult official NOAA or IHO nautical charts. Map land and shoreline data derived from OpenStreetMap follows ODbL 1.0 (Map data © OpenStreetMap contributors).
+**Use strictly at your own risk.** OpenDepthMap provides supplemental bathymetric reference only and is **NOT certified for primary marine navigation or scuba dive safety**. Real-world depths, shoals, obstructions, bottom composition, tides, and currents may be **very different** from what is shown due to natural or human changes since data was captured, sensor or processing errors, or service outages. Always rely on official NOAA/IHO nautical charts, certified dive training, live site conditions, and standard primary scuba/marine equipment. Map land and shoreline data derived from OpenStreetMap follows ODbL 1.0 (`Map data © OpenStreetMap contributors`).
+
+By using OpenDepthMap, you agree to the full **[Terms of Use, Safety Disclaimer & Release of Liability](TERMS.md)** (no warranties; maintainers and contributors are not liable for any injury, loss, or damages).
